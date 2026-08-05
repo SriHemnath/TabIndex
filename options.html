@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Numbers & Fast Switcher Settings</title>
+  <style>
+    :root {
+      --bg-color: #181825;
+      --card-bg: #1e1e2e;
+      --border-color: #313244;
+      --text-color: #cdd6f4;
+      --subtext-color: #a6adc8;
+      --accent-color: #89b4fa;
+      --accent-hover: #b4befe;
+      --success-color: #a6e3a1;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      margin: 0;
+      padding: 32px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: #fff;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--subtext-color);
+      margin: 4px 0 0 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--accent-color);
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label.radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #28283d;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    label.radio-option:hover {
+      border-color: var(--accent-color);
+      background: #313244;
+    }
+
+    input[type="radio"] {
+      accent-color: var(--accent-color);
+      width: 16px;
+      height: 16px;
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .shortcut-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .shortcut-item:last-child {
+      border-bottom: none;
+    }
+
+    kbd {
+      background: #313244;
+      border: 1px solid #45475a;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--success-color);
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Edge Tab Numbers & Fast Switcher</h1>
+        <p>Ultra-fast tab indexing and quick navigation</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tab Number Prefix Style</div>
+      <div class="option-group">
+        <label class="radio-option">
+          <input type="radio" name="formatStyle" value="brackets">
+          <span><strong>Brackets:</strong> [1] Page Title</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="formatStyle" value="parens">
+          <span><strong>Parentheses:</strong> (1) Page Title</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="formatStyle" value="colon">
+          <span><strong>Colon:</strong> 1: Page Title</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="formatStyle" value="dot">
+          <span><strong>Dot:</strong> 1. Page Title</span>
+        </label>
+      </div>
+      <div class="status-toast" id="statusToast">✓ Settings saved automatically</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Keyboard Shortcuts</div>
+      <div class="shortcut-list">
+        <div class="shortcut-item">
+          <span>Switch to Tabs 1 – 8</span>
+          <div><kbd>Ctrl</kbd> + <kbd>1..8</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>Switch to Last Tab</span>
+          <div><kbd>Ctrl</kbd> + <kbd>9</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span>Quick Jump to Tab 10+</span>
+          <div><kbd>Alt</kbd> + <kbd>J</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

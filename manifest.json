@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Numbers & Fast Switcher",
+  "version": "1.0.0",
+  "description": "Displays tab numbers (1, 2, 3...) before tab titles and enables quick keyboard tab switching (Alt+J). Ultra-fast & lightweight.",
+  "author": "Hemnath Jaishankar",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "quick-jump": {
+      "suggested_key": {
+        "default": "Alt+J",
+        "mac": "Alt+J"
+      },
+      "description": "Open Quick Jump dialog to switch tabs by number"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}
